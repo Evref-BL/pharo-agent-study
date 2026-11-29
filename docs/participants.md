@@ -30,6 +30,12 @@ words through; `status` shows what the catalog in use added. Were that key
 compromised, it would be replaced only by joining again with a package that
 names a new one.
 
+The catalog also names the study's current release. When it is newer than
+the one you joined with, the agent tells you once, in a notification on your
+desktop, and `status` says it too. It installs nothing: `npx @evref-bl/pharo-agent-study join`
+then shows what the release keeps that yours did not, and asks you before
+keeping more. Until you join again, the agent keeps what it kept.
+
 ## What is kept
 
 Only PLexus's and MCP's spans of the operations they record:
@@ -205,11 +211,11 @@ its notice.
 
 ## Who answers for it
 
-Berger-Levrault decides why and how this data is processed, the GDPR's controller. Write to Gabriel Darbord (gabriel.darbord@berger-levrault.com, or publicly at https://github.com/Evref-BL/pharo-agent-study/issues) with any question, or to withdraw. Its data protection officer can be reached at dpo@berger-levrault.com.
+Berger-Levrault runs this study and decides why and how this data is processed. Write to Gabriel Darbord (gabriel.darbord@berger-levrault.com, or publicly at https://github.com/Evref-BL/pharo-agent-study/issues) with any question, or to withdraw. Its data protection officer can be reached at dpo@berger-levrault.com.
 
 ## Who else holds it
 
-- Oracle Cloud hosts the virtual machine the collector runs on, in Paris, France (eu-paris-1), and processes the data on the controller's behalf.
+- Oracle Cloud hosts the virtual machine the collector runs on, in Paris, France (eu-paris-1), and processes the data for the study.
 - Once a day, a scheduled job in Berger-Levrault's infrastructure copies what the collector received, loads it into Berger-Levrault's database, and deletes it from the machine and from the job's own workspace.
 - Berger-Levrault's database keeps it, as "How long" says.
 
@@ -235,8 +241,8 @@ disk's free space, rather than delete any. The database keeps the spans with no 
 You can withdraw at any time with `leave`, and nothing is sent from then on.
 Access, correction and erasure apply to data about a person; since nothing in
 the archive is about one, or can be traced back to one, there is nothing to
-look up, correct or delete for you (GDPR Art. 11), and what was sent before
-you left stays in the archive, as anonymous as it arrived. You can complain to
+look up, correct or delete for you, and what was sent before you left stays
+in the archive, as anonymous as it arrived. You can complain to
 your data protection authority: in France, the CNIL (cnil.fr).
 
 ## Joining and leaving
