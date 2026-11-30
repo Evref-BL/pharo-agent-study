@@ -1,5 +1,7 @@
 # pharo-agent-study
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Evref-BL/pharo-agent-study/badge)](https://scorecard.dev/viewer/?uri=github.com/Evref-BL/pharo-agent-study)
+
 Berger-Levrault's study of how agents use the Pharo agent tools, run by
 [pharo-agent-telemetry](https://github.com/Evref-BL/pharo-agent-telemetry),
 whose README says how a study works and how its collector is deployed.
