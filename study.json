@@ -23,6 +23,7 @@
     "why": "To change the tools from how agents use them, rather than from our own sessions alone.",
     "retention": "The database keeps the spans with no time limit, so that they can become a dataset. Reports made from them hold counts, never spans.",
     "authority": "in France, the CNIL (cnil.fr).",
+    "eligibility": "Join only if you are an adult: of the age of majority where you live.",
     "publication": "This study's code, its rules and this page are public. Berger-Levrault wishes to publish what it finds too, and maybe the spans themselves, as an open dataset for anyone interested, holding nothing more than this page lists. A published copy cannot be withdrawn."
   }
 }

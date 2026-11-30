@@ -1,0 +1,240 @@
+{
+  "about": "What the agent says of a session's participant is kept in bands: weeks since it first ran as 0, 1, 2, 5, 13, 26 or 52; sessions of the last seven days as 1, 2, 6 or 21; and whether the session is the first of its week. A value of another shape is dropped.",
+  "request": {
+    "resourceSpans": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "pharo-mcp"
+              }
+            },
+            {
+              "key": "service.version",
+              "value": {
+                "stringValue": "4.3.0"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "mcp-pharo"
+            },
+            "spans": [
+              {
+                "traceId": "1a00abababababababababababababab",
+                "spanId": "cccccccccccc0c00",
+                "name": "tools/call class_get",
+                "kind": 2,
+                "startTimeUnixNano": "1763630000000000000",
+                "endTimeUnixNano": "1763630000250000000",
+                "attributes": [
+                  {
+                    "key": "gen_ai.tool.name",
+                    "value": {
+                      "stringValue": "class_get"
+                    }
+                  },
+                  {
+                    "key": "pharo.mcp.tool.origin",
+                    "value": {
+                      "stringValue": "mcp"
+                    }
+                  },
+                  {
+                    "key": "session.id",
+                    "value": {
+                      "stringValue": "a"
+                    }
+                  },
+                  {
+                    "key": "pharo_agent_telemetry.participant.weeks",
+                    "value": {
+                      "intValue": "3"
+                    }
+                  },
+                  {
+                    "key": "pharo_agent_telemetry.participant.recent_sessions",
+                    "value": {
+                      "intValue": "7"
+                    }
+                  },
+                  {
+                    "key": "pharo_agent_telemetry.participant.first_of_week",
+                    "value": {
+                      "boolValue": true
+                    }
+                  }
+                ]
+              },
+              {
+                "traceId": "1a00abababababababababababababab",
+                "spanId": "cccccccccccc0c02",
+                "name": "tools/call class_get",
+                "kind": 2,
+                "startTimeUnixNano": "1763630000000000000",
+                "endTimeUnixNano": "1763630000250000000",
+                "attributes": [
+                  {
+                    "key": "gen_ai.tool.name",
+                    "value": {
+                      "stringValue": "class_get"
+                    }
+                  },
+                  {
+                    "key": "pharo.mcp.tool.origin",
+                    "value": {
+                      "stringValue": "mcp"
+                    }
+                  },
+                  {
+                    "key": "session.id",
+                    "value": {
+                      "stringValue": "a"
+                    }
+                  },
+                  {
+                    "key": "pharo_agent_telemetry.participant.weeks",
+                    "value": {
+                      "intValue": "60"
+                    }
+                  },
+                  {
+                    "key": "pharo_agent_telemetry.participant.recent_sessions",
+                    "value": {
+                      "intValue": "30"
+                    }
+                  },
+                  {
+                    "key": "pharo_agent_telemetry.participant.first_of_week",
+                    "value": {
+                      "boolValue": false
+                    }
+                  }
+                ]
+              },
+              {
+                "traceId": "1a00abababababababababababababab",
+                "spanId": "cccccccccccc0c01",
+                "name": "tools/call class_get",
+                "kind": 2,
+                "startTimeUnixNano": "1763630000000000000",
+                "endTimeUnixNano": "1763630000250000000",
+                "attributes": [
+                  {
+                    "key": "gen_ai.tool.name",
+                    "value": {
+                      "stringValue": "class_get"
+                    }
+                  },
+                  {
+                    "key": "pharo.mcp.tool.origin",
+                    "value": {
+                      "stringValue": "mcp"
+                    }
+                  },
+                  {
+                    "key": "session.id",
+                    "value": {
+                      "stringValue": "a"
+                    }
+                  },
+                  {
+                    "key": "pharo_agent_telemetry.participant.weeks",
+                    "value": {
+                      "intValue": "-1"
+                    }
+                  },
+                  {
+                    "key": "pharo_agent_telemetry.participant.recent_sessions",
+                    "value": {
+                      "intValue": "0"
+                    }
+                  },
+                  {
+                    "key": "pharo_agent_telemetry.participant.first_of_week",
+                    "value": {
+                      "stringValue": "true"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "expected": [
+    {
+      "resource": {
+        "service.name": "pharo-mcp",
+        "service.version": "4.3.0"
+      },
+      "scope": "mcp-pharo",
+      "name": "tools/call class_get",
+      "kind": 2,
+      "trace": "1a00abababababababababababababab",
+      "span": "cccccccccccc0c00",
+      "start": "1763337600000000000",
+      "attributes": {
+        "gen_ai.tool.name": "class_get",
+        "pharo.mcp.tool.origin": "mcp",
+        "session.id": "a",
+        "pharo_agent_telemetry.participant.weeks": 2,
+        "pharo_agent_telemetry.participant.recent_sessions": 6,
+        "pharo_agent_telemetry.participant.first_of_week": true,
+        "span.duration_ms": {
+          "double": 250
+        }
+      }
+    },
+    {
+      "resource": {
+        "service.name": "pharo-mcp",
+        "service.version": "4.3.0"
+      },
+      "scope": "mcp-pharo",
+      "name": "tools/call class_get",
+      "kind": 2,
+      "trace": "1a00abababababababababababababab",
+      "span": "cccccccccccc0c02",
+      "start": "1763337600000000000",
+      "attributes": {
+        "gen_ai.tool.name": "class_get",
+        "pharo.mcp.tool.origin": "mcp",
+        "session.id": "a",
+        "pharo_agent_telemetry.participant.weeks": 52,
+        "pharo_agent_telemetry.participant.recent_sessions": 21,
+        "pharo_agent_telemetry.participant.first_of_week": false,
+        "span.duration_ms": {
+          "double": 250
+        }
+      }
+    },
+    {
+      "resource": {
+        "service.name": "pharo-mcp",
+        "service.version": "4.3.0"
+      },
+      "scope": "mcp-pharo",
+      "name": "tools/call class_get",
+      "kind": 2,
+      "trace": "1a00abababababababababababababab",
+      "span": "cccccccccccc0c01",
+      "start": "1763337600000000000",
+      "attributes": {
+        "gen_ai.tool.name": "class_get",
+        "pharo.mcp.tool.origin": "mcp",
+        "session.id": "a",
+        "span.duration_ms": {
+          "double": 250
+        }
+      }
+    }
+  ]
+}
