@@ -2,7 +2,7 @@
 # What the Pharo tools send when you join
 
 The Pharo agent tools (the pharo-agent plugin, PLexus and Pharo MCP) can
-record how agents use them. Berger-Levrault, whose research team makes these tools, collects it so they can change to fit that use: tools nobody reaches, arguments agents expect but the tools do not take, answers that are too long, mistakes agents repair. Joining is opt-in, and
+record how agents use them. Inria collects it to understand how agents use Pharo and its tools, and so that the people who make these tools can change them to fit that use: tools nobody reaches, arguments agents expect but the tools do not take, answers that are too long, mistakes agents repair. Joining is opt-in, and
 nothing is sent until you join. The tools never ask you to.
 
 ## How it leaves your machine
@@ -224,15 +224,14 @@ its notice.
 
 ## Who answers for it
 
-Berger-Levrault runs this study and decides why and how this data is processed. Write to Gabriel Darbord (gabriel.darbord@berger-levrault.com, or publicly at https://github.com/Evref-BL/pharo-agent-study/issues) with any question, or to withdraw. Its data protection officer can be reached at dpo@berger-levrault.com.
+Inria runs this study and decides why and how this data is processed. Write to Stéphane Ducasse (stephane.ducasse@inria.fr, or publicly at https://github.com/Evref-BL/pharo-agent-study/issues) with any question, or to withdraw. Its data protection officer can be reached at dpo@inria.fr.
 
 ## Who else holds it
 
-- Oracle Cloud hosts the virtual machine the collector runs on, in Paris, France (eu-paris-1), and processes the data for the study.
-- Once a day, a scheduled job in Berger-Levrault's infrastructure copies what the collector received, loads it into Berger-Levrault's database, and deletes it from the machine and from the job's own workspace.
-- Berger-Levrault's database keeps it, as "How long" says.
+- Inria hosts the machine the collector runs on, in France, which keeps the archive, as "How long" says.
+- Once a day, a scheduled job in Berger-Levrault's infrastructure copies the archive into Berger-Levrault's database, and deletes nothing from the machine.
 
-This study's code, its rules and this page are public. Berger-Levrault wishes to publish what it finds too, and maybe the spans themselves, as an open dataset for anyone interested, holding nothing more than this page lists. A published copy cannot be withdrawn.
+This study's code, its rules and this page are public. Inria publishes the spans as an open dataset for anyone interested, at least once a year, as this page lists them and without the day they arrived, and a public site shows counts made from them. A published copy cannot be withdrawn.
 
 ## Why, and on what basis
 
@@ -243,11 +242,10 @@ what the tools do for you.
 ## How long
 
 The collector writes what arrives into one file a day, named after the day
-it arrived, a day the file's spans also carry; the import keeps neither. The
-collector never deletes a file the daily import has not loaded, and the
-import deletes each file once the study's store holds its spans. Should the
-import stop, the collector refuses new spans once its archive takes half its
-disk's free space, rather than delete any. The database keeps the spans with no time limit, so that they can become a dataset. Reports made from them hold counts, never spans.
+it arrived, a day the file's spans also carry. It keeps every file, so the
+archive knows the day each span arrived; a copy keeps neither the file nor the day. Once
+the archive takes half its disk's free space, the collector refuses new spans
+rather than delete any. The archive keeps the spans with no time limit, as the dataset they become. Reports made from them hold counts, never spans.
 
 ## Your rights
 
