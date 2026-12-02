@@ -8,7 +8,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
-export const version = "0.9.0";
+export const version = "0.10.0";
 
 /** The study's package, whose newer release the agent tells its participant of. */
 export const packageName = "@evref-bl/pharo-agent-study";
