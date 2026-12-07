@@ -32,15 +32,22 @@ npm run generate   # after changing study.json, the allowlist or the catalog
 npm test           # generated files current, rule fixtures through both filters
 ```
 
-For each release of MCP or PLexus, the catalog is read again from the
-releases themselves, then generated and signed. `catalog` asks the latest
-PLexus, and the MCP it pins in an image of each Pharo version; it says what
-changed.
+For each release of PLexus, the catalog is read again from the releases
+themselves: PLexus, and the MCP it pins in an image of each Pharo version.
+The Read the catalog workflow does it, generates the study's files, and
+merges them; run it from the Actions tab for a given PLexus version. Once
+the study is released with it, sign the catalog and deploy it with the
+collector's configuration:
+
+```sh
+npx @evref-bl/pharo-agent-telemetry sign-catalog --key <the study's key, outside this repository>
+```
+
+To read it locally instead, as the workflow does:
 
 ```sh
 npx @evref-bl/pharo-agent-telemetry catalog   # --plexus <version> reads another release
 npm run generate
-npx @evref-bl/pharo-agent-telemetry sign-catalog --key <the study's key, outside this repository>
 ```
 
 `npm publish` refuses while `study.json` lacks any collector fact the page
