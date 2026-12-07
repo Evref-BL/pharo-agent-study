@@ -1,0 +1,198 @@
+name: Read the catalog
+
+# Reads catalog.json again from a PLexus release and the MCP release it pins,
+# generates the study's files from it, and proposes and merges the change.
+# Releasing the study is a separate step, and so are signing the catalog and
+# deploying it, which take the study's key and the collector's host.
+#
+# - workflow_dispatch: reads from the PLexus version given, else the latest.
+# - schedule: reads only when PLexus's latest release is not the one the
+#   catalog was read from, for a release no one dispatched this for.
+# - pull_request: a change to this workflow reads the catalog, so the read is
+#   tried on a runner before it is merged, and proposes nothing.
+
+on:
+  workflow_dispatch:
+    inputs:
+      plexus_version:
+        description: PLexus version to read the catalog from; the latest when empty.
+        required: false
+        type: string
+      pharo:
+        description: Pharo versions to read it in, such as 11-15, when they are to change; else those it was read in, and each newer one.
+        required: false
+        type: string
+  schedule:
+    - cron: "41 5 * * *"
+  pull_request:
+    paths:
+      - .github/workflows/update-catalog.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  read:
+    name: Read the catalog
+    runs-on: ubuntu-latest
+    # The read makes an image of each Pharo version and loads MCP in it.
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      # The catalog proposed is main's, read again: from another branch, the
+      # pull request would carry that branch's commits. And it never goes back
+      # to an older PLexus than the one it was read from.
+      - name: Choose the PLexus release
+        id: plexus
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_PLEXUS_VERSION: ${{ inputs.plexus_version }}
+        run: |
+          if [ "$EVENT" != pull_request ] && [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "Run this workflow from main." >&2
+            exit 1
+          fi
+          version="${INPUT_PLEXUS_VERSION:-$(npm view @evref-bl/plexus version)}"
+          version="${version#v}"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          before="$(node -p 'require("./catalog.json").releases.PLexus')"
+          before="${before#v}"
+          if [ "$(printf '%s\n%s\n' "$before" "$version" | sort -V | head -n 1)" != "$before" ]; then
+            echo "The catalog was read from PLexus $before, newer than $version." >&2
+            exit 1
+          fi
+          echo "before=$before" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$EVENT" = schedule ] && [ "$version" = "$before" ]; then
+            echo "The catalog was read from PLexus $version, the latest release."
+            echo "read=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "read=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install
+        if: steps.plexus.outputs.read == 'true'
+        run: npm ci --no-audit --no-fund
+
+      - name: Read the catalog
+        if: steps.plexus.outputs.read == 'true'
+        env:
+          PLEXUS_VERSION: ${{ steps.plexus.outputs.version }}
+          PHARO: ${{ inputs.pharo }}
+        run: npm exec -- pharo-agent-telemetry catalog --plexus "$PLEXUS_VERSION" ${PHARO:+--pharo "$PHARO"}
+
+      # The read leaves out a Pharo version whose image failed, and says why
+      # in its log: a catalog read in fewer versions than the one it replaces
+      # would drop the names only those versions have, so it is not proposed,
+      # unless the pharo input chose the versions. A read that changed only
+      # its date changes nothing either.
+      - name: Compare with the catalog it replaces
+        id: compare
+        if: steps.plexus.outputs.read == 'true'
+        env:
+          PHARO: ${{ inputs.pharo }}
+        run: |
+          node --input-type=module -e '
+            import { execFileSync } from "node:child_process";
+            import fs from "node:fs";
+            const before = JSON.parse(execFileSync("git", ["show", "HEAD:catalog.json"], { encoding: "utf8" }));
+            const after = JSON.parse(fs.readFileSync("catalog.json", "utf8"));
+            const pharo = (catalog) => catalog.images.map((image) => image.match(/ in Pharo-(\d+)\./)?.[1]);
+            const missing = pharo(before).filter((version) => !pharo(after).includes(version));
+            if (missing.length > 0 && !process.env.PHARO) {
+              console.error(`No image of Pharo ${missing.join(", ")} was read, and the catalog it replaces was read there; the read above says why.`);
+              process.exit(1);
+            }
+            const content = (catalog) => JSON.stringify({ ...catalog, published: undefined });
+            console.log(`changed=${content(before) !== content(after)}`);
+            console.log(`mcp=${String(after.releases.MCP).replace(/^v/, "")}`);
+          ' >> "$GITHUB_OUTPUT"
+
+      - name: Generate the study's files
+        if: steps.compare.outputs.changed == 'true'
+        run: |
+          npm run generate
+          npm test
+          git status --short
+
+      # The bot's name follows the app's, so it is read here rather than
+      # written: renaming the app renames the commits it makes.
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        if: steps.compare.outputs.changed == 'true' && github.event_name != 'pull_request'
+        id: app-token
+        with:
+          client-id: ${{ vars.AUTOMATION_APP_CLIENT_ID }}
+          private-key: ${{ secrets.AUTOMATION_APP_PRIVATE_KEY }}
+          owner: Evref-BL
+          repositories: pharo-agent-study
+
+      - name: Name the app's bot
+        id: bot
+        if: steps.app-token.outputs.token != ''
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          SLUG: ${{ steps.app-token.outputs.app-slug }}
+        run: |
+          id="$(gh api "users/${SLUG}%5Bbot%5D" --jq .id)"
+          echo "identity=${SLUG}[bot] <${id}+${SLUG}[bot]@users.noreply.github.com>" >> "$GITHUB_OUTPUT"
+
+      - name: Propose the catalog
+        id: proposal
+        if: steps.app-token.outputs.token != ''
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          # The bot as author and committer both: left unset, the committer is
+          # github-actions[bot] and the author whoever started the run.
+          author: ${{ steps.bot.outputs.identity }}
+          committer: ${{ steps.bot.outputs.identity }}
+          base: main
+          # One branch, so a newer read replaces a pull request an older one
+          # left open rather than leaving it to be merged after.
+          branch: automation/read-catalog
+          delete-branch: true
+          commit-message: Read the catalog from PLexus ${{ steps.plexus.outputs.version }} and MCP ${{ steps.compare.outputs.mcp }}
+          title: Read the catalog from PLexus ${{ steps.plexus.outputs.version }} and MCP ${{ steps.compare.outputs.mcp }}
+          body: |
+            ## Problem
+
+            The catalog was read from PLexus ${{ steps.plexus.outputs.before }}. What a later release adds is dropped, or kept as `_OTHER`, until the catalog names it.
+
+            ## Fix
+
+            - Reads `catalog.json` from PLexus ${{ steps.plexus.outputs.version }} and MCP ${{ steps.compare.outputs.mcp }}, the MCP it pins, and generates the study's files from it.
+            - Moves no version: releasing the study is a separate step, and so are signing the catalog and deploying it.
+
+      - name: Merge after CI
+        if: steps.proposal.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          PR_NUMBER: ${{ steps.proposal.outputs.pull-request-number }}
+        run: |
+          for _ in {1..60}; do
+            if gh pr checks "$PR_NUMBER" --required --json name --jq 'length' 2>/dev/null | grep -qx '[1-9][0-9]*'; then
+              gh pr checks "$PR_NUMBER" --required --watch --interval 10
+              # GitHub can refuse the merge for a few seconds after the last check
+              # passes, and fail the branch deletion after a merge that worked: the
+              # pull request's state says whether it merged.
+              for _ in {1..12}; do
+                gh pr merge "$PR_NUMBER" --squash --delete-branch || true
+                [ "$(gh pr view "$PR_NUMBER" --json state --jq .state)" = MERGED ] && exit 0
+                sleep 10
+              done
+              echo "PR #$PR_NUMBER did not merge."
+              exit 1
+            fi
+            sleep 5
+          done
+          echo "No required check was reported for PR #$PR_NUMBER."
+          exit 1
