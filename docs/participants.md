@@ -90,9 +90,9 @@ masked, whole, and the mask has no attribute's shape.
 A name an agent or another package chooses (`gen_ai.tool.name`, `plexus.argument.names`, `plexus.argument.unknown_names`, `pharo.mcp.argument.names`, `pharo.mcp.argument.unknown_names`, `pharo.mcp.tool.refs`, `pharo.mcp.error.code`, `pharo.mcp.error.schema.paths`) is kept only
 when it is the name of a tool a project publishes, or when every word of it
 (split at `_`, `-` and capitals) is in the vocabulary: the
-941 words of the names in the code of MCP and PLexus (their
+944 words of the names in the code of MCP and PLexus (their
 tools, arguments, errors and the rest), read from
-their releases (MCP v4.12.1, PLexus v1.10.2), and of a list of words agents guess. Any
+their releases (MCP v4.13.0, PLexus v1.11.0), and of a list of words agents guess. Any
 other name is dropped, or becomes `_OTHER`. A name is kept only when it is
 made of words the tools use, so a name of your own made only of such words
 can pass, such as a class `ClassName` or an argument `class_name`; a name
