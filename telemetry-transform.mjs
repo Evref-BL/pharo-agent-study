@@ -289,7 +289,7 @@ const allowlist = {
       "about": "How the image dispatched the request.",
       "from": ["pharo-mcp"],
       "type": "string",
-      "values": ["direct", "via_tool_call"]
+      "values": ["direct", "via_tool_call", "via_code"]
     },
     "pharo.mcp.tool.advertised": {
       "about": "Whether the image's server lists the tool in tools/list, where an agent sees it first, or the agent had to find it. Absent for a name no tool has.",
