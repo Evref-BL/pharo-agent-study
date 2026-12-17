@@ -462,10 +462,10 @@ const allowlist = {
     "an IPv4 address": "(?s)^.*\\b(?:[0-9]{1,3}\\.){3}[0-9]{1,3}\\b.*$",
     "an IPv6 address": "(?is)^.*(?:::|\\b[0-9a-f]{1,4}(?::[0-9a-f]{1,4}){7}\\b).*$"
   },
-  "catalogPublished": "2026-12-16T21:25:27.538Z",
+  "catalogPublished": "2026-12-17T14:23:29.634Z",
   "releases": {
     "MCP": "v4.14.0",
-    "PLexus": "v1.12.0"
+    "PLexus": "v1.13.0"
   }
 };
 const kindNames = ["SPAN_KIND_UNSPECIFIED", "SPAN_KIND_INTERNAL", "SPAN_KIND_SERVER", "SPAN_KIND_CLIENT", "SPAN_KIND_PRODUCER", "SPAN_KIND_CONSUMER"];
