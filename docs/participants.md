@@ -92,7 +92,7 @@ when it is the name of a tool a project publishes, or when every word of it
 (split at `_`, `-` and capitals) is in the vocabulary: the
 945 words of the names in the code of MCP and PLexus (their
 tools, arguments, errors and the rest), read from
-their releases (MCP v4.14.0, PLexus v1.13.0), and of a list of words agents guess. Any
+their releases (MCP v4.15.0, PLexus v1.14.0), and of a list of words agents guess. Any
 other name is dropped, or becomes `_OTHER`. A name is kept only when it is
 made of words the tools use, so a name of your own made only of such words
 can pass, such as a class `ClassName` or an argument `class_name`; a name
